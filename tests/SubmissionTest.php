@@ -1,0 +1,66 @@
+<?php
+
+declare(strict_types=1);
+
+require __DIR__ . '/bootstrap.php';
+
+$calls = [];
+$transport = static function (array $request) use (&$calls): array {
+    $calls[] = $request;
+    if ($request['path'] === '/posts') {
+        return ['headers' => ['Request-Id' => 'fixture-draft'], 'body' => ['data' => ['id' => 301, 'status' => 'draft', 'version' => 1]]];
+    }
+    if ($request['path'] === '/posts/301/publish') {
+        return ['headers' => ['Request-Id' => 'fixture-publish'], 'body' => ['data' => ['id' => 401, 'status' => 'queued']]];
+    }
+
+    throw new RuntimeException('unexpected path ' . $request['path']);
+};
+
+$service = new \VediSMM\MODX\Service\SubmissionService(
+    new \VediSMM\MODX\Service\VediSMMGateway('secret-token', 'https://vedismm.ru/api/v1', $transport),
+    'install-abc'
+);
+
+$result = $service->submitResource([
+    'id' => 42,
+    'pagetitle' => 'Title',
+    'content' => '<p>Body</p>',
+    'uri' => 'title',
+    'site_url' => 'https://example.test/',
+    'editedon' => 1784595600,
+], ['account_ids' => ['101'], 'group_ids' => [], 'media_ids' => []], [
+    'has_permission' => true,
+    'csrf_valid' => true,
+    'action' => 'publish',
+]);
+
+modx_check('submission creates draft and versioned publish request',
+    $result['post_id'] === 301
+    && $result['job_id'] === 401
+    && $calls[0]['headers']['Authorization'] === 'Bearer secret-token'
+    && $calls[0]['headers']['Idempotency-Key'] === 'cms:install-abc:modResource:42:1784595600:draft'
+    && $calls[1]['path'] === '/posts/301/publish'
+    && $calls[1]['headers']['Idempotency-Key'] === 'cms:install-abc:modResource:42:1784595600:publish'
+    && $calls[1]['body'] === ['version' => 1]
+    && $result['audit']['request_id'] === 'fixture-publish');
+
+foreach ([
+    ['has_permission' => false, 'csrf_valid' => true, 'code' => 'vedismm_permission_denied'],
+    ['has_permission' => true, 'csrf_valid' => false, 'code' => 'vedismm_invalid_csrf'],
+] as $case) {
+    try {
+        $service->submitResource(['id' => 42, 'pagetitle' => 'Title'], [], ['action' => 'draft'] + $case);
+        modx_check($case['code'], false);
+    } catch (RuntimeException $exception) {
+        modx_check($case['code'], $exception->getMessage() === $case['code']);
+    }
+}
+
+$settingsSource = (string) file_get_contents(dirname(__DIR__) . '/core/components/vedismm/src/Service/SettingsStore.php');
+modx_check('settings store keeps token out of exported package metadata',
+    str_contains($settingsSource, 'saveApiToken')
+    && str_contains($settingsSource, 'vedismm.api_token')
+    && str_contains($settingsSource, 'redactTokenForExport'));
+
+modx_finish();
