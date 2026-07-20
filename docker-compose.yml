@@ -1,0 +1,36 @@
+services:
+  modx:
+    image: modx:3-apache
+    depends_on:
+      - mysql
+      - fake-api
+    environment:
+      MODX_DB_HOST: mysql
+      MODX_DB_USER: modx
+      MODX_DB_PASSWORD: modx
+      MODX_DB_NAME: modx
+      VEDISMM_API_BASE_URL: http://fake-api:8080/api/v1
+    ports:
+      - "18092:80"
+    volumes:
+      - ./core/components/vedismm:/var/www/html/core/components/vedismm:ro
+      - ./assets/components/vedismm:/var/www/html/assets/components/vedismm:ro
+
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: modx
+      MYSQL_USER: modx
+      MYSQL_PASSWORD: modx
+      MYSQL_ROOT_PASSWORD: root
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-proot"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  fake-api:
+    image: php:8.3-cli
+    command: php -S 0.0.0.0:8080 /app/router.php
+    volumes:
+      - ./tests/fake-api:/app:ro
