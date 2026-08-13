@@ -48,15 +48,18 @@ modx_check('resource mapper normalizes DraftInput',
     && $mapped['link'] === 'https://example.test/blog/modx-vedismm'
     && $mapped['account_ids'] === [101]
     && $mapped['group_ids'] === [201]
-    && $mapped['media_ids'] === [301]
-    && $mapped['metadata']['cms'] === 'modx'
-    && $mapped['metadata']['source_class'] === 'modResource');
+    && $mapped['media_ids'] === [301]);
 modx_check('legacy MODX mapping defaults tracking off',
     ($mapped['options']['tracking'] ?? null) === [
         'shorten_links' => false,
         'add_source' => false,
     ],
     $mapped);
+modx_check('MODX request body contains only canonical PostCreateRequest fields',
+    array_keys($mapped) === [
+        'title', 'content', 'link', 'account_ids', 'group_ids', 'media_ids', 'options',
+    ],
+    array_keys($mapped));
 
 $trackedDraft = new \VediSMM\MODX\Domain\DraftInput(
     'Tracked',
