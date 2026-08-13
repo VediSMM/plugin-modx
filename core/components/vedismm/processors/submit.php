@@ -9,11 +9,6 @@ if (!$modx->user->checkPolicy('save_document')) {
     return $modx->error->failure($modx->lexicon('vedismm.permission_denied'));
 }
 
-$csrfToken = (string) ($_POST['csrf_token'] ?? '');
-if ($csrfToken === '' || !hash_equals((string) ($_SESSION['vedismm_csrf_token'] ?? ''), $csrfToken)) {
-    return $modx->error->failure($modx->lexicon('vedismm.invalid_csrf'));
-}
-
 $resourceId = (int) ($_POST['resource_id'] ?? 0);
 $resource = $modx->getObject('modResource', $resourceId);
 if (!$resource) {
@@ -42,7 +37,12 @@ $result = $service->submitResource(
         'group_ids' => $_POST['group_ids'] ?? [],
         'media_ids' => $_POST['media_ids'] ?? [],
     ],
-    ['has_permission' => true, 'csrf_valid' => true, 'action' => (string) ($_POST['action'] ?? 'draft')]
+    [
+        'has_permission' => true,
+        'csrf_valid' => true,
+        'action' => (string) ($_POST['publish_action'] ?? 'draft'),
+        'tracking' => is_array($_POST['tracking'] ?? null) ? $_POST['tracking'] : [],
+    ]
 );
 
 return $modx->error->success('', $result);

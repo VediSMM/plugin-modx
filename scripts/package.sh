@@ -12,6 +12,7 @@ required_files=(
   "core/components/vedismm/processors/submit.php"
   "core/components/vedismm/elements/plugins/vedismm.plugin.php"
   "core/components/vedismm/lexicon/ru/default.inc.php"
+  "assets/components/vedismm/connector.php"
   "assets/components/vedismm/js/mgr/vedismm.js"
   "docs/en/guide.md"
   "docs/ru/guide.md"
@@ -50,6 +51,7 @@ cp -R "$ROOT/_build" "$ROOT/core" "$ROOT/assets" "$ROOT/composer.json" "$BUILD_D
 entries="$(zipinfo -1 "$ZIPBALL")"
 [[ "$entries" == *"_build/build.transport.php"* ]] || fail "archive misses build script"
 [[ "$entries" == *"core/components/vedismm/processors/submit.php"* ]] || fail "archive misses processor"
+[[ "$entries" == *"assets/components/vedismm/connector.php"* ]] || fail "archive misses native connector"
 [[ "$entries" != *"tests/"* ]] || fail "archive contains tests"
 [[ "$entries" != *"dist/"* ]] || fail "archive contains dist"
 

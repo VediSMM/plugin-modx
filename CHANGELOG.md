@@ -2,5 +2,9 @@
 
 ## 0.1.0-dev
 
+- Add accessible dependent MODX manager tracking controls, native connector
+  `HTTP_MODAUTH`, and strict nested `options.tracking` request mapping.
+- Document per-network attribution and exact `utm_source`/`utm_term`
+  precedence in English and Russian.
 - Initialize the independent MODX plugin repository boundary.
 - Add distribution, contribution, and security documents.

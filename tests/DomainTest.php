@@ -11,6 +11,7 @@ $requiredFiles = [
     'core/components/vedismm/processors/submit.php',
     'core/components/vedismm/lexicon/en/default.inc.php',
     'core/components/vedismm/lexicon/ru/default.inc.php',
+    'assets/components/vedismm/connector.php',
     'assets/components/vedismm/js/mgr/vedismm.js',
 ];
 foreach ($requiredFiles as $file) {
@@ -50,13 +51,83 @@ modx_check('resource mapper normalizes DraftInput',
     && $mapped['media_ids'] === [301]
     && $mapped['metadata']['cms'] === 'modx'
     && $mapped['metadata']['source_class'] === 'modResource');
+modx_check('legacy MODX mapping defaults tracking off',
+    ($mapped['options']['tracking'] ?? null) === [
+        'shorten_links' => false,
+        'add_source' => false,
+    ],
+    $mapped);
+
+$trackedDraft = new \VediSMM\MODX\Domain\DraftInput(
+    'Tracked',
+    'Body',
+    'https://example.test/tracked',
+    [],
+    [],
+    [],
+    ['cms' => 'modx'],
+    true,
+    true,
+);
+modx_check('DraftInput emits explicit booleans only under options.tracking',
+    ($trackedDraft->toArray()['options'] ?? null) === [
+        'tracking' => [
+            'shorten_links' => true,
+            'add_source' => true,
+        ],
+    ]
+    && !array_key_exists('shorten_links', $trackedDraft->toArray())
+    && !array_key_exists('add_source', $trackedDraft->toArray()),
+    $trackedDraft->toArray());
+
+$mappedTracking = \VediSMM\MODX\Service\ContentMapper::fromResource([], [], [
+    'shorten_links' => '1',
+    'add_source' => 1,
+])->toArray();
+modx_check('MODX mapper accepts only native explicit enabled values',
+    ($mappedTracking['options']['tracking'] ?? null) === [
+        'shorten_links' => true,
+        'add_source' => true,
+    ]);
+
+$mappedTruthy = \VediSMM\MODX\Service\ContentMapper::fromResource([], [], [
+    'shorten_links' => 'true',
+    'add_source' => 'on',
+])->toArray();
+modx_check('MODX mapper rejects generic truthy strings',
+    ($mappedTruthy['options']['tracking'] ?? null) === [
+        'shorten_links' => false,
+        'add_source' => false,
+    ],
+    $mappedTruthy);
+
+$mappedDependent = \VediSMM\MODX\Service\ContentMapper::fromResource([], [], [
+    'shorten_links' => false,
+    'add_source' => true,
+])->toArray();
+modx_check('MODX mapper forces source off without shortening',
+    ($mappedDependent['options']['tracking']['add_source'] ?? null) === false);
 
 modx_check('idempotency key uses MODX resource id and editedon',
     \VediSMM\MODX\Domain\Idempotency::forAction('install-abc', 'modResource', 42, 1784595600, 'draft') === 'cms:install-abc:modResource:42:1784595600:draft');
 
+$connectorSource = is_file($root . '/assets/components/vedismm/connector.php')
+    ? (string) file_get_contents($root . '/assets/components/vedismm/connector.php')
+    : '';
 $processorSource = (string) file_get_contents($root . '/core/components/vedismm/processors/submit.php');
-modx_check('processor checks save_document policy and csrf token',
+$pluginSource = (string) file_get_contents($root . '/core/components/vedismm/elements/plugins/vedismm.plugin.php');
+modx_check('native connector enforces MODAUTH before dispatching the processor',
+    str_contains($connectorSource, 'MODX_CONNECTORS_PATH')
+    && str_contains($connectorSource, "'processors_path'")
+    && !str_contains($connectorSource, "define('MODX_REQP', false)"),
+    $connectorSource);
+modx_check('processor keeps save_document policy behind native connector CSRF',
     str_contains($processorSource, "checkPolicy('save_document')")
-    && str_contains($processorSource, 'csrf_token'));
+    && !str_contains($processorSource, 'csrf_token')
+    && !str_contains($processorSource, '$_SESSION')
+    && !str_contains($pluginSource, 'vedismm_csrf_token'));
+modx_check('processor maps nested tracking form values into submission context',
+    str_contains($processorSource, "\$_POST['tracking']")
+    && str_contains($processorSource, "'tracking'"));
 
 modx_finish();

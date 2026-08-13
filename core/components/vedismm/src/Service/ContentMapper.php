@@ -12,8 +12,9 @@ final class ContentMapper
     /**
      * @param array<string, mixed> $resource
      * @param array{account_ids?: list<mixed>, group_ids?: list<mixed>, media_ids?: list<mixed>} $selection
+     * @param array<string, mixed> $tracking
      */
-    public static function fromResource(array $resource, array $selection): DraftInput
+    public static function fromResource(array $resource, array $selection, array $tracking = []): DraftInput
     {
         $title = Normalizer::text($resource['pagetitle'] ?? 'MODX resource');
         $content = Normalizer::text($resource['content'] ?? '') ?: $title;
@@ -31,6 +32,13 @@ final class ContentMapper
                 'source_id' => (string) ($resource['id'] ?? ''),
                 'source_version' => (string) ($resource['editedon'] ?? '1'),
             ],
+            self::enabled($tracking['shorten_links'] ?? false),
+            self::enabled($tracking['add_source'] ?? false),
         );
+    }
+
+    private static function enabled(mixed $value): bool
+    {
+        return $value === true || $value === 1 || $value === '1';
     }
 }

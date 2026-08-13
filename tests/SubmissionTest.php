@@ -33,6 +33,7 @@ $result = $service->submitResource([
     'has_permission' => true,
     'csrf_valid' => true,
     'action' => 'publish',
+    'tracking' => ['shorten_links' => '1', 'add_source' => '1'],
 ]);
 
 modx_check('submission creates draft and versioned publish request',
@@ -44,6 +45,16 @@ modx_check('submission creates draft and versioned publish request',
     && $calls[1]['headers']['Idempotency-Key'] === 'cms:install-abc:modResource:42:1784595600:publish'
     && $calls[1]['body'] === ['version' => 1]
     && $result['audit']['request_id'] === 'fixture-publish');
+modx_check('gateway keeps tracking nested and resource URLs unchanged',
+    ($calls[0]['body']['options']['tracking'] ?? null) === [
+        'shorten_links' => true,
+        'add_source' => true,
+    ]
+    && !array_key_exists('shorten_links', $calls[0]['body'])
+    && !array_key_exists('add_source', $calls[0]['body'])
+    && $calls[0]['body']['link'] === 'https://example.test/title'
+    && $calls[0]['body']['content'] === 'Body',
+    $calls[0]['body'] ?? null);
 
 foreach ([
     ['has_permission' => false, 'csrf_valid' => true, 'code' => 'vedismm_permission_denied'],

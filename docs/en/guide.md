@@ -19,4 +19,21 @@ Official marketplace: [MODX Extras](https://modx.com/extras/).
 
 ## Security notes
 
-The submit processor requires the `save_document` policy and validates a CSRF token generated in the manager session. The build metadata ships with an empty token setting.
+The submit processor requires the `save_document` policy. Its packaged custom
+connector uses MODX's native `HTTP_MODAUTH` validation; no parallel session
+token is created. The build metadata ships with an empty API-token setting.
+
+## Tracking Links
+
+The resource form contains native MODX **Shorten links** and **Add network
+source** checkboxes. Both default to off. The source control is disabled and
+cleared while shortening is off, and the server mapping repeats that dependency
+check. Values are sent only under `options.tracking`; the extra neither rewrites
+resource URLs nor stores generated-link state.
+
+VediSMM creates a separate short link for each target network. With source
+attribution enabled, if a non-empty `utm_source` is absent, VediSMM adds
+`utm_source=<network>` and preserves an existing `utm_term`. If `utm_source`
+exists, VediSMM preserves it and replaces every existing `utm_term` (or adds
+one) with exactly one `utm_term=<network>`. Other query parameters, encoded
+values, their order, and the fragment remain unchanged.

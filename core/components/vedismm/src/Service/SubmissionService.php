@@ -18,7 +18,7 @@ final class SubmissionService
     /**
      * @param array<string, mixed> $resource
      * @param array{account_ids?: list<mixed>, group_ids?: list<mixed>, media_ids?: list<mixed>} $selection
-     * @param array{has_permission?: bool, csrf_valid?: bool, action?: string} $context
+     * @param array{has_permission?: bool, csrf_valid?: bool, action?: string, tracking?: array<string, mixed>} $context
      * @return array<string, mixed>
      */
     public function submitResource(array $resource, array $selection, array $context): array
@@ -26,8 +26,9 @@ final class SubmissionService
         $this->assertAuthorized($context);
         $resourceId = (int) ($resource['id'] ?? 0);
         $version = (int) ($resource['editedon'] ?? 1);
+        $tracking = is_array($context['tracking'] ?? null) ? $context['tracking'] : [];
         $draftResponse = $this->gateway->createDraft(
-            ContentMapper::fromResource($resource, $selection)->toArray(),
+            ContentMapper::fromResource($resource, $selection, $tracking)->toArray(),
             Idempotency::forAction($this->installId, 'modResource', $resourceId, $version, 'draft'),
         );
         $postId = (int) ($draftResponse['body']['data']['id'] ?? 0);
