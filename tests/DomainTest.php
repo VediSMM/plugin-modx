@@ -130,4 +130,35 @@ modx_check('processor maps nested tracking form values into submission context',
     str_contains($processorSource, "\$_POST['tracking']")
     && str_contains($processorSource, "'tracking'"));
 
+$controller = new class {
+    /** @var array<int,string> */
+    public array $scripts = [];
+    public string $html = '';
+    public function addLexiconTopic(string $topic): void {}
+    public function addJavascript(string $url): void { $this->scripts[] = $url; }
+    public function addHtml(string $html): void { $this->html = $html; }
+};
+$modx = new class($controller) {
+    public object $event;
+    public function __construct(public readonly object $controller)
+    {
+        $this->event = (object) ['name' => 'OnDocFormPrerender'];
+    }
+    public function getOption(string $key): string
+    {
+        return ['assets_url' => '/assets/', 'manager_url' => '/manager/'][$key] ?? '';
+    }
+};
+$resource = new class {
+    public function get(string $key): int { return $key === 'id' ? 42 : 0; }
+};
+include $root . '/core/components/vedismm/elements/plugins/vedismm.plugin.php';
+preg_match('/window\\.VediSMMConfig = (.+);<\\/script>$/', $controller->html, $configMatch);
+$managerConfig = json_decode($configMatch[1] ?? '{}', true);
+modx_check('manager config points at the packaged root assets connector',
+    ($controller->scripts[0] ?? null) === '/assets/components/vedismm/js/mgr/vedismm.js'
+    && ($managerConfig['connectorUrl'] ?? null) === '/assets/components/vedismm/connector.php'
+    && ($managerConfig['resourceId'] ?? null) === 42,
+    $managerConfig);
+
 modx_finish();
