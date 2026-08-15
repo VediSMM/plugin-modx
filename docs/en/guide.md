@@ -10,7 +10,7 @@ VediSMM for MODX sends MODX resources to VediSMM as social media drafts. Editors
 
 ## Installation
 
-1. Build or download `vedismm-1.0.0-pl.transport.zip`.
+1. Build or download `vedismm-1.1.0-pl.transport.zip`.
 2. Install the package through MODX Package Manager.
 3. Set `vedismm.api_base_url` to `https://vedismm.ru/api/v1`.
 4. Store the personal access token in `vedismm.api_token`.

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0-dev
+## 1.1.0 - 2026-08-15
 
 - Add accessible dependent MODX manager tracking controls, native connector
   `HTTP_MODAUTH`, and strict nested `options.tracking` request mapping.

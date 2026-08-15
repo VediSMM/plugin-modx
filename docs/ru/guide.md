@@ -10,7 +10,7 @@ VediSMM для MODX отправляет ресурсы MODX в VediSMM как �
 
 ## Установка
 
-1. Соберите или скачайте `vedismm-1.0.0-pl.transport.zip`.
+1. Соберите или скачайте `vedismm-1.1.0-pl.transport.zip`.
 2. Установите пакет через MODX Package Manager.
 3. Укажите `vedismm.api_base_url` как `https://vedismm.ru/api/v1`.
 4. Сохраните персональный токен в `vedismm.api_token`.
