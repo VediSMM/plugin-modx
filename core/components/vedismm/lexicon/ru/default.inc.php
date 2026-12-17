@@ -18,3 +18,5 @@ $_lang['vedismm.add_source_help'] = 'При сокращении отметим 
 $_lang['vedismm.submitted'] = 'Черновик готов. В соцсетях ничего не опубликовано.';
 $_lang['vedismm.open'] = 'Открыть черновик';
 $_lang['vedismm.workspace'] = 'Кабинет ВедиSMM';
+$_lang['vedismm.vk_message_button'] = 'Кнопка ВК «Написать сообществу»';
+$_lang['vedismm.vk_message_help'] = 'В черновике ВедиSMM выберите сообщество, подключённое через VK ID, включите сообщения в ВК и добавьте от 1 до 10 фото.';

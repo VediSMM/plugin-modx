@@ -18,3 +18,5 @@ $_lang['vedismm.add_source_help'] = 'Tag shortened links with the network that b
 $_lang['vedismm.submitted'] = 'Draft ready. Nothing was published to social networks.';
 $_lang['vedismm.open'] = 'Open draft';
 $_lang['vedismm.workspace'] = 'VediSMM workspace';
+$_lang['vedismm.vk_message_button'] = 'VK “Message community” button';
+$_lang['vedismm.vk_message_help'] = 'Choose a VK ID community with messages enabled and add 1–10 photos to the draft in VediSMM.';

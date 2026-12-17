@@ -27,9 +27,11 @@ final class SubmissionService
         $resourceId = (int) ($resource['id'] ?? 0);
         $version = (int) ($resource['editedon'] ?? 1);
         $tracking = is_array($context['tracking'] ?? null) ? $context['tracking'] : [];
+        $input = ContentMapper::fromResource($resource, $selection, $tracking)->toArray();
         $draftResponse = $this->gateway->createDraft(
-            ContentMapper::fromResource($resource, $selection, $tracking)->toArray(),
-            Idempotency::forAction($this->installId, 'modResource', $resourceId, $version, 'draft'),
+            $input,
+            Idempotency::forAction($this->installId, 'modResource', $resourceId, $version, 'draft')
+                . (!empty($input['vk_message_button']) ? ':vk-message' : ''),
         );
         $data = $draftResponse['body']['data'] ?? [];
         $postId = filter_var($data['id'] ?? null, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
