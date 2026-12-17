@@ -34,6 +34,7 @@ final class ContentMapper
             ],
             self::enabled($tracking['shorten_links'] ?? false),
             self::enabled($tracking['add_source'] ?? false),
+            self::enabled($tracking['vk_message_button'] ?? false),
         );
     }
 

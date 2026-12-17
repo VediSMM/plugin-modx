@@ -164,4 +164,11 @@ modx_check('manager config points at the packaged root assets connector',
     && ($managerConfig['resourceId'] ?? null) === 42,
     $managerConfig);
 
+$buttonDraft = \VediSMM\MODX\Service\ContentMapper::fromResource([], [], ['vk_message_button' => '1'])->toArray();
+$plainDraft = \VediSMM\MODX\Service\ContentMapper::fromResource([], [], ['vk_message_button' => '0'])->toArray();
+modx_check('VK community button is opt-in, top-level and independent of link tracking',
+    ($buttonDraft['vk_message_button'] ?? false) === true && !isset($plainDraft['vk_message_button'])
+    && !isset($buttonDraft['options']['tracking']['vk_message_button'])
+    && $buttonDraft['options'] === $plainDraft['options']);
+
 modx_finish();

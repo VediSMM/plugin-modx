@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.0 - 2026-12-17
+
+- Add an optional VK community message button to new drafts.
+
 ## [1.3.0] - 2026-12-17
 
 - Build a native MODX 3 transport package and register its resource editor event and processor.

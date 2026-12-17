@@ -37,6 +37,7 @@
         action: 'submit',
         resource_id: String(config.resourceId),
         publish_action: 'draft',
+        'tracking[vk_message_button]': Ext.getCmp('vedismm-vk-message').getValue() ? '1' : '0',
         'tracking[shorten_links]': shorten ? '1' : '0',
         'tracking[add_source]': shorten && source ? '1' : '0'
       },
@@ -94,6 +95,9 @@
           }
         }
       }, message('add_source_help', 'vedismm-add-source-help'), {
+        xtype: 'xcheckbox', id: 'vedismm-vk-message', hideLabel: true,
+        name: 'tracking[vk_message_button]', inputValue: '1', boxLabel: _('vedismm.vk_message_button')
+      }, message('vk_message_help'), {
         xtype: 'button', cls: 'primary-button', text: _('vedismm.send'), handler: submit
       }, {
         xtype: 'box', autoEl: {tag: 'p', id: 'vedismm-result', style: 'margin:8px 0', role: 'status', 'aria-live': 'polite'}

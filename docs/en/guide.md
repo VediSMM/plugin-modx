@@ -1,4 +1,4 @@
-# VediSMM for MODX 1.3.0
+# VediSMM for MODX 1.4.0
 
 The resource editor creates a draft from the last saved title, text and resource URL. Saving in MODX does not send anything. Choose networks and publication time in your VediSMM workspace.
 
@@ -6,7 +6,7 @@ The resource editor creates a draft from the last saved title, text and resource
 
 Create a token with `posts:write` in your [VediSMM account](https://vedismm.ru/app/api). Have your server administrator set `VEDISMM_API_TOKEN` in the PHP web process environment. Restart PHP if needed. Keep the token out of source files and editor fields.
 
-1. MODX Revolution 3.x needs PHP 8.1+ with HTTPS and `allow_url_fopen` enabled. Upload `vedismm-1.3.0-pl.transport.zip` in Package Manager and click Install. This registers the plugin for `OnDocFormPrerender`.
+1. MODX Revolution 3.x needs PHP 8.1+ with HTTPS and `allow_url_fopen` enabled. Upload `vedismm-1.4.0-pl.transport.zip` in Package Manager and click Install. This registers the plugin for `OnDocFormPrerender`.
 2. Open a saved resource with view and edit access, including `save_document`. The VediSMM panel is in the right column.
 
 Select link options and click **Create draft in VediSMM**. Once confirmed, click **Open draft**. Check the text and URL before publishing.
@@ -24,3 +24,7 @@ Check that the PHP web process can access the environment variable. If access is
 [Connected accounts](https://vedismm.ru/app/accounts) · [CSV import](https://vedismm.ru/app/calendar/import) · [API reference](https://vedismm.ru/docs/api)
 
 [MODX Extras](https://modx.com/extras/)
+
+## VK “Message community” button
+
+Opt in when creating a draft. Choose a VK ID community with messages enabled and add 1–10 photos to the draft in VediSMM. The button opens the chat of the publishing community. The top-level `vk_message_button` flag is off by default and independent of link tracking. Check the VK preview before publishing.
