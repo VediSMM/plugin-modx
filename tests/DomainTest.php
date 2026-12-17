@@ -8,7 +8,7 @@ $root = dirname(__DIR__);
 $requiredFiles = [
     '_build/build.transport.php',
     'core/components/vedismm/elements/plugins/vedismm.plugin.php',
-    'core/components/vedismm/processors/submit.php',
+    'core/components/vedismm/processors/submit.class.php',
     'core/components/vedismm/lexicon/en/default.inc.php',
     'core/components/vedismm/lexicon/ru/default.inc.php',
     'assets/components/vedismm/connector.php',
@@ -117,7 +117,7 @@ modx_check('idempotency key uses MODX resource id and editedon',
 $connectorSource = is_file($root . '/assets/components/vedismm/connector.php')
     ? (string) file_get_contents($root . '/assets/components/vedismm/connector.php')
     : '';
-$processorSource = (string) file_get_contents($root . '/core/components/vedismm/processors/submit.php');
+$processorSource = (string) file_get_contents($root . '/core/components/vedismm/processors/submit.class.php');
 $pluginSource = (string) file_get_contents($root . '/core/components/vedismm/elements/plugins/vedismm.plugin.php');
 modx_check('native connector enforces MODAUTH before dispatching the processor',
     str_contains($connectorSource, 'MODX_CONNECTORS_PATH')
@@ -125,12 +125,12 @@ modx_check('native connector enforces MODAUTH before dispatching the processor',
     && !str_contains($connectorSource, "define('MODX_REQP', false)"),
     $connectorSource);
 modx_check('processor keeps save_document policy behind native connector CSRF',
-    str_contains($processorSource, "checkPolicy('save_document')")
+    str_contains($processorSource, "hasPermission('save_document')")
     && !str_contains($processorSource, 'csrf_token')
     && !str_contains($processorSource, '$_SESSION')
     && !str_contains($pluginSource, 'vedismm_csrf_token'));
 modx_check('processor maps nested tracking form values into submission context',
-    str_contains($processorSource, "\$_POST['tracking']")
+    str_contains($processorSource, "getProperty('tracking'")
     && str_contains($processorSource, "'tracking'"));
 
 $controller = new class {

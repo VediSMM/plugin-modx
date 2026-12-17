@@ -28,7 +28,7 @@ foreach ($files as $file) {
 $manager = (string) file_get_contents($root . '/assets/components/vedismm/js/mgr/vedismm.js');
 $connectorPath = $root . '/assets/components/vedismm/connector.php';
 $connector = is_file($connectorPath) ? (string) file_get_contents($connectorPath) : '';
-$processor = (string) file_get_contents($root . '/core/components/vedismm/processors/submit.php');
+$processor = (string) file_get_contents($root . '/core/components/vedismm/processors/submit.class.php');
 $plugin = (string) file_get_contents($root . '/core/components/vedismm/elements/plugins/vedismm.plugin.php');
 $draftInput = (string) file_get_contents($root . '/core/components/vedismm/src/Domain/DraftInput.php');
 $mapper = (string) file_get_contents($root . '/core/components/vedismm/src/Service/ContentMapper.php');
@@ -45,9 +45,9 @@ $contractChecks = [
     'native manager request injects MODAUTH' => str_contains($manager, 'MODx.Ajax.request') && !str_contains($manager, 'fetch('),
     'native connector validates MODAUTH' => str_contains($connector, 'MODX_CONNECTORS_PATH') && !str_contains($connector, "MODX_REQP', false"),
     'manager config uses packaged root assets connector URL' => str_contains($plugin, "getOption('assets_url') . 'components/vedismm/connector.php'") && !str_contains($plugin, "getOption('manager_url') . 'assets/components/vedismm/connector.php'"),
-    'processor relies on connector CSRF and maps tracking' => !str_contains($processor, 'csrf_token') && str_contains($processor, "\$_POST['tracking']"),
+    'processor relies on connector CSRF and maps tracking' => !str_contains($processor, 'csrf_token') && str_contains($processor, "getProperty('tracking'"),
     'manager submits the routed and editorial actions separately' => str_contains($manager, "action: 'submit'") && str_contains($manager, 'publish_action'),
-    'manager controls mount on the resource form' => str_contains($manager, "Ext.ComponentMgr.onAvailable('modx-resource-main-right'") && str_contains($manager, 'modx-panel-resource'),
+    'manager controls mount on the resource form' => str_contains($manager, "Ext.ComponentMgr.onAvailable('modx-resource-main-right'") && str_contains($manager, 'column.add('),
     'nested tracking request shape' => str_contains($draftInput, "'tracking'"),
     'strict MODX value normalization' => str_contains($mapper, "=== '1'"),
     'English tracking lexicon' => str_contains($englishLexicon, 'vedismm.shorten_links') && str_contains($englishLexicon, 'vedismm.add_source'),

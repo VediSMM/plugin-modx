@@ -14,5 +14,13 @@
   "scripts": {
     "test": "php tests/DomainTest.php && php tests/SubmissionTest.php",
     "phpstan": "php tests/StaticAnalysis.php"
+  },
+  "require-dev": {
+    "xpdo/xpdo": "^3.1"
+  },
+  "config": {
+    "platform": {
+      "php": "8.1.0"
+    }
   }
 }

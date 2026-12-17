@@ -2,24 +2,31 @@
 
 declare(strict_types=1);
 
-$package = [
-    'name' => 'VediSMM',
-    'lowCaseName' => 'vedismm',
-    'version' => '1.2.0',
-    'release' => 'pl',
-    'description' => 'Send MODX resources to VediSMM drafts and publish queues.',
-    'author' => 'VediSMM',
-    'license' => 'MIT',
-    'settings' => [
-        'vedismm.api_base_url' => 'https://vedismm.ru/api/v1',
-        'vedismm.api_token' => '',
-    ],
-    'plugins' => [
-        'VediSMM' => [
-            'file' => 'core/components/vedismm/elements/plugins/vedismm.plugin.php',
-            'events' => ['OnDocFormPrerender'],
-        ],
-    ],
-];
+use xPDO\Transport\xPDOFileVehicle;
+use xPDO\Transport\xPDOScriptVehicle;
+use xPDO\Transport\xPDOTransport;
+use xPDO\xPDO;
 
-return $package;
+$root = dirname(__DIR__);
+require $root . '/vendor/autoload.php';
+
+$xpdo = new xPDO('sqlite::memory:');
+$package = new xPDOTransport($xpdo, 'vedismm-1.3.0-pl', $argv[1] . '/');
+$package->attributes = [
+    'license' => file_get_contents($root . '/LICENSE'),
+    'readme' => file_get_contents($root . '/docs/ru/guide.md') . "\n" . file_get_contents($root . '/docs/en/guide.md'),
+    'changelog' => file_get_contents($root . '/CHANGELOG.md'),
+];
+foreach (['core' => 'MODX_CORE_PATH', 'assets' => 'MODX_ASSETS_PATH'] as $directory => $constant) {
+    $files = [
+        'source' => $root . '/' . $directory . '/components/vedismm',
+        'target' => 'return ' . $constant . ' . "components/";',
+    ];
+    if (!$package->put($files, ['vehicle_class' => xPDOFileVehicle::class])) {
+        throw new RuntimeException("Cannot package $directory");
+    }
+}
+if (!$package->put(['source' => __DIR__ . '/register.php'], ['vehicle_class' => xPDOScriptVehicle::class])
+    || !$package->pack()) {
+    throw new RuntimeException('Cannot build transport');
+}

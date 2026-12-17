@@ -74,4 +74,22 @@ modx_check('settings store keeps token out of exported package metadata',
     && str_contains($settingsSource, 'vedismm.api_token')
     && str_contains($settingsSource, 'redactTokenForExport'));
 
+
+foreach ([[], ['id' => 0, 'status' => 'draft'], ['id' => 13, 'status' => 'published'], ['id' => 13]] as $data) {
+    $malformed = new \VediSMM\MODX\Service\SubmissionService(
+        new \VediSMM\MODX\Service\VediSMMGateway(
+            'fixture',
+            'https://example.test',
+            static fn (array $request): array => ['status' => 201, 'body' => ['data' => $data]],
+        ),
+        'fixture',
+    );
+    try {
+        $malformed->submitResource([], [], ['has_permission' => true, 'csrf_valid' => true]);
+        modx_check('reject unconfirmed draft', false);
+    } catch (RuntimeException $exception) {
+        modx_check('reject unconfirmed draft', $exception->getMessage() === 'vedismm_invalid_response');
+    }
+}
+
 modx_finish();

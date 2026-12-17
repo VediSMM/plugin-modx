@@ -13,6 +13,7 @@ jobs:
         with:
           php-version: "8.3"
       - run: composer validate --strict
+      - run: composer install --no-interaction --prefer-dist
       - run: composer test
       - run: php tests/ApiProblemTest.php
       - run: composer phpstan

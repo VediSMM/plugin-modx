@@ -22,7 +22,7 @@ final class ContentMapper
         return new DraftInput(
             $title,
             $content,
-            Normalizer::resourceUrl($resource['site_url'] ?? '', $resource['uri'] ?? ''),
+            $resource['url'] ?? Normalizer::resourceUrl($resource['site_url'] ?? '', $resource['uri'] ?? ''),
             Normalizer::ids($selection['account_ids'] ?? []),
             Normalizer::ids($selection['group_ids'] ?? []),
             Normalizer::ids($selection['media_ids'] ?? []),

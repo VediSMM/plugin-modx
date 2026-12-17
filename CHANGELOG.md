@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0] - 2026-12-17
+
+- Build a native MODX 3 transport package and register its resource editor event and processor.
+- Localize the editor, add the VediSMM icon, and link to confirmed drafts.
+- Read VEDISMM_API_TOKEN on the server, limit the form to drafts, and show setup and error guidance.
+
 ## [1.2.0] - 2026-12-03
 
 - Link to the VediSMM calendar, CSV import and connected accounts in the CMS documentation.

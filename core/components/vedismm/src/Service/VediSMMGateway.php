@@ -76,7 +76,7 @@ final class VediSMMGateway
                 'timeout' => 15,
             ],
         ]);
-        $response = file_get_contents(rtrim($this->baseUrl, '/') . $path, false, $context);
+        $response = @file_get_contents(rtrim($this->baseUrl, '/') . $path, false, $context);
         if ($response === false) {
             throw new RuntimeException('vedismm_transport_failed');
         }
