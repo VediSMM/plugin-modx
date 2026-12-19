@@ -40,6 +40,7 @@ modx_check('submission creates draft and versioned publish request',
     $result['post_id'] === 301
     && $result['job_id'] === 401
     && $calls[0]['headers']['Authorization'] === 'Bearer secret-token'
+    && $calls[0]['headers']['X-VediSMM-Client'] === 'plugin-modx'
     && $calls[0]['headers']['Idempotency-Key'] === 'cms:install-abc:modResource:42:1784595600:draft'
     && $calls[1]['path'] === '/posts/301/publish'
     && $calls[1]['headers']['Idempotency-Key'] === 'cms:install-abc:modResource:42:1784595600:publish'
