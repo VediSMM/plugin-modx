@@ -11,7 +11,7 @@ $root = dirname(__DIR__);
 require $root . '/vendor/autoload.php';
 
 $xpdo = new xPDO('sqlite::memory:');
-$package = new xPDOTransport($xpdo, 'vedismm-1.4.0-pl', $argv[1] . '/');
+$package = new xPDOTransport($xpdo, 'vedismm-1.4.1-pl', $argv[1] . '/');
 $package->attributes = [
     'license' => file_get_contents($root . '/LICENSE'),
     'readme' => file_get_contents($root . '/docs/ru/guide.md') . "\n" . file_get_contents($root . '/docs/en/guide.md'),

@@ -5,7 +5,7 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 docker compose -f "$ROOT/docker-compose.yml" config >/dev/null
 bash "$ROOT/scripts/package.sh" --check >/dev/null
-entries="$(zipinfo -1 "$ROOT/dist/vedismm-1.4.0-pl.transport.zip")"
+entries="$(zipinfo -1 "$ROOT/dist/vedismm-1.4.1-pl.transport.zip")"
 case "$entries" in
   *"vedismm/src/Service/VediSMMGateway.php"*) ;;
   *) printf 'MODX smoke failed: archive misses gateway\n' >&2; exit 1 ;;

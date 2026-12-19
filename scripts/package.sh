@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 BUILD_DIR="$(mktemp -d "${TMPDIR:-/tmp}/vedismm-modx-package.XXXXXX")"
 DIST_DIR="$ROOT/dist"
-ZIPBALL="$DIST_DIR/vedismm-1.4.0-pl.transport.zip"
+ZIPBALL="$DIST_DIR/vedismm-1.4.1-pl.transport.zip"
 trap 'rm -rf "$BUILD_DIR"' EXIT
 
 required_files=(

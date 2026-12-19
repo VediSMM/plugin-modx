@@ -1,4 +1,4 @@
-# VediSMM for MODX 1.4.0
+# VediSMM for MODX 1.4.1
 
 The resource editor creates a draft from the last saved title, text and resource URL. Saving in MODX does not send anything. Choose networks and publication time in your VediSMM workspace.
 
@@ -6,7 +6,7 @@ The resource editor creates a draft from the last saved title, text and resource
 
 Create a token with `posts:write` in your [VediSMM account](https://vedismm.ru/app/api). Have your server administrator set `VEDISMM_API_TOKEN` in the PHP web process environment. Restart PHP if needed. Keep the token out of source files and editor fields.
 
-1. MODX Revolution 3.x needs PHP 8.1+ with HTTPS and `allow_url_fopen` enabled. Upload `vedismm-1.4.0-pl.transport.zip` in Package Manager and click Install. This registers the plugin for `OnDocFormPrerender`.
+1. MODX Revolution 3.x needs PHP 8.1+ with HTTPS and `allow_url_fopen` enabled. Upload `vedismm-1.4.1-pl.transport.zip` in Package Manager and click Install. This registers the plugin for `OnDocFormPrerender`.
 2. Open a saved resource with view and edit access, including `save_document`. The VediSMM panel is in the right column.
 
 Select link options and click **Create draft in VediSMM**. Once confirmed, click **Open draft**. Check the text and URL before publishing.
