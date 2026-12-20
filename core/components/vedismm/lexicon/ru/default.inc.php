@@ -20,3 +20,4 @@ $_lang['vedismm.open'] = 'Открыть черновик';
 $_lang['vedismm.workspace'] = 'Кабинет ВедиSMM';
 $_lang['vedismm.vk_message_button'] = 'Кнопка ВК «Написать сообществу»';
 $_lang['vedismm.vk_message_help'] = 'В черновике ВедиSMM выберите сообщество, подключённое через VK ID, включите сообщения в ВК и добавьте от 1 до 10 фото.';
+$_lang['vedismm.audience'] = 'Открыть отчёт об аудитории';
