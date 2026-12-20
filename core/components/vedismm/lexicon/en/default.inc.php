@@ -20,3 +20,4 @@ $_lang['vedismm.open'] = 'Open draft';
 $_lang['vedismm.workspace'] = 'VediSMM workspace';
 $_lang['vedismm.vk_message_button'] = 'VK “Message community” button';
 $_lang['vedismm.vk_message_help'] = 'Choose a VK ID community with messages enabled and add 1–10 photos to the draft in VediSMM.';
+$_lang['vedismm.audience'] = 'View audience report';

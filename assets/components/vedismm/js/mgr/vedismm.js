@@ -70,6 +70,8 @@
     if (!config.configured || !config.resourceId) {
       items.push(message(config.configured ? 'save_first' : 'setup'));
     } else {
+      items.push({xtype: 'box', autoEl: {tag: 'a', href: 'https://vedismm.ru/app/audience',
+        target: '_blank', rel: 'noopener noreferrer', html: encode(_('vedismm.audience'))}});
       items.push(message('description'), {
         xtype: 'xcheckbox', id: shortenId, hideLabel: true,
         name: 'tracking[shorten_links]', inputValue: '1',

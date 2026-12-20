@@ -1,4 +1,4 @@
-# VediSMM for MODX 1.4.1
+# VediSMM for MODX 1.5.0
 
 The resource editor creates a draft from the last saved title, text and resource URL. Saving in MODX does not send anything. Choose networks and publication time in your VediSMM workspace.
 
