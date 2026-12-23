@@ -27,10 +27,24 @@ final class SubmissionService
         $resourceId = (int) ($resource['id'] ?? 0);
         $version = (int) ($resource['editedon'] ?? 1);
         $tracking = is_array($context['tracking'] ?? null) ? $context['tracking'] : [];
+        // Only a draft may acquire a destination without an explicit selection.
+        $account = getenv('VEDISMM_VK_ACCOUNT_ID');
+        $accountKey = '';
+        if ($account !== false && $account !== '') {
+            $ids = $selection['account_ids'] ?? [];
+            if (!preg_match('/^[1-9][0-9]{0,9}$/D', $account) || (string) (int) $account !== $account || (int) $account > 4294967295
+                || !empty($selection['group_ids'])
+                || ($ids !== [(int) $account] && $ids !== [$account]
+                    && ($ids !== [] || ($context['action'] ?? 'draft') !== 'draft'))) {
+                throw new RuntimeException('community_token_restricted', 403);
+            }
+            $selection['account_ids'] = [(int) $account];
+            $accountKey = ':vk-' . $account;
+        }
         $input = ContentMapper::fromResource($resource, $selection, $tracking)->toArray();
         $draftResponse = $this->gateway->createDraft(
             $input,
-            Idempotency::forAction($this->installId, 'modResource', $resourceId, $version, 'draft')
+            Idempotency::forAction($this->installId, 'modResource', $resourceId, $version, 'draft') . $accountKey
                 . (!empty($input['vk_message_button']) ? ':vk-message' : ''),
         );
         $data = $draftResponse['body']['data'] ?? [];
@@ -47,7 +61,7 @@ final class SubmissionService
         ];
 
         if (($context['action'] ?? 'draft') === 'publish') {
-            $publishResponse = $this->gateway->publish($postId, $postVersion, Idempotency::forAction($this->installId, 'modResource', $resourceId, $version, 'publish'));
+            $publishResponse = $this->gateway->publish($postId, $postVersion, Idempotency::forAction($this->installId, 'modResource', $resourceId, $version, 'publish') . $accountKey);
             $result['job_id'] = (int) ($publishResponse['body']['data']['id'] ?? 0);
             $result['status'] = $publishResponse['body']['data']['status'] ?? 'queued';
             $result['audit']['request_id'] = $publishResponse['headers']['Request-Id'] ?? $auditRequestId;
