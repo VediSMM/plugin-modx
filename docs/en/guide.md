@@ -1,4 +1,4 @@
-# VediSMM for MODX 1.5.1
+# VediSMM for MODX 1.6.0
 
 The resource editor creates a draft from the last saved title, text and resource URL. Saving in MODX does not send anything. Choose networks and publication time in your VediSMM workspace.
 
@@ -6,7 +6,7 @@ The resource editor creates a draft from the last saved title, text and resource
 
 Create a token with `posts:write` in your [VediSMM account](https://vedismm.ru/app/api). Have your server administrator set `VEDISMM_API_TOKEN` in the PHP web process environment. Restart PHP if needed. Keep the token out of source files and editor fields.
 
-1. MODX Revolution 3.x needs PHP 8.1+ with HTTPS and `allow_url_fopen` enabled. Upload `vedismm-1.5.1-pl.transport.zip` in Package Manager and click Install. This registers the plugin for `OnDocFormPrerender`.
+1. MODX Revolution 3.x needs PHP 8.1+ with HTTPS and `allow_url_fopen` enabled. Upload `vedismm-1.6.0-pl.transport.zip` in Package Manager and click Install. This registers the plugin for `OnDocFormPrerender`.
 2. Open a saved resource with view and edit access, including `save_document`. The VediSMM panel is in the right column.
 
 Select link options and click **Create draft in VediSMM**. Once confirmed, click **Open draft**. Check the text and URL before publishing.
@@ -36,6 +36,10 @@ Choose “View audience report” in the VediSMM panel and sign in to your [work
 For server integrations, use `getAudienceReport` with `days` (7, 30 or 90), optional `accountId` and `page` (starting at 1). `GET /api/v1/analytics/audience-report` requires `analytics:read`. Keep the token on the server and restrict report access to the workspace owner. Request the next page when `has_more` is true. `null` means a measurement is unavailable.
 
 <!-- vedismm:begin -->
+## Agency client sites
+
+Ask the owner to enable ChatGPT and API under agency access. In the agency client list choose Site token. Use it as the server-side Bearer token for this site only. Isolate configuration per client. Check destinations and start with a draft. Reset stored destination, project and post IDs when switching clients. Stop queued retries after revocation and obtain a new token after renewed consent. Never send credentials to chat or browser code.
+
 ## Drafts for one VK community
 
 Create a community-scoped VediSMM token in [API settings](https://vedismm.ru/app/api). Set `VEDISMM_VK_ACCOUNT_ID` on the CMS server to the VediSMM connection ID shown there, for example `42`. Restart the CMS process. Keep the VK community key in VediSMM. Use only the VediSMM token in this plugin.
